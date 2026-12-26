@@ -1,0 +1,18 @@
+Origin: TUAN ANH DEV
+Label: NextDash
+Suite: stable
+Codename: stable
+Architectures: iphoneos-arm64
+Components: main
+Description: NextDash Rootless
+Date: Sat, 26 Dec 2026 16:12:54 GMT
+MD5Sum:
+ 19f818e6ef5eadb09c5ec0bd14d34501 683 Packages
+ 5ae85f9d26cf7abc7b1250482b95fa5d 570 Packages.bz2
+ 9844d677282e26728224a9256f1ee69c 499 Packages.gz
+ eac9073604378ea48afd3e4d1382d184 564 Packages.xz
+SHA256:
+ 3621ede59a28573b4edacb3ae3b8b5b6c7cd22cde1f683bfc8a05006fe72782a 683 Packages
+ 1afe9c6a78cf1565a9291311feb70331f64227b34588ad6432d382af900bcee8 570 Packages.bz2
+ 2129ef04881aef4694d803636dc2088a0ae34f8566adc9a0c3af0e1088bad3e7 499 Packages.gz
+ 1891344661735c61421e320e085a8a7a94e759df8adc410b5f0c5d666b594832 564 Packages.xz

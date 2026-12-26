@@ -5,14 +5,14 @@ Codename: stable
 Architectures: iphoneos-arm64
 Components: main
 Description: NextDash Rootless
-Date: Sat, 26 Dec 2026 16:12:54 GMT
+Date: Sat, 26 Dec 2026 16:38:25 GMT
 MD5Sum:
- 19f818e6ef5eadb09c5ec0bd14d34501 683 Packages
- 5ae85f9d26cf7abc7b1250482b95fa5d 570 Packages.bz2
- 9844d677282e26728224a9256f1ee69c 499 Packages.gz
- eac9073604378ea48afd3e4d1382d184 564 Packages.xz
+ 7436f3b6ebece7c7d33238d43bccb0e8 769 Packages
+ b55cbc1cb46cc5c0fa27f2f0d1109dbf 620 Packages.bz2
+ 0b8972ff492d64e1df5222d098b66326 556 Packages.gz
+ df03706db45d20d8d2bd326c291cb8f5 624 Packages.xz
 SHA256:
- 3621ede59a28573b4edacb3ae3b8b5b6c7cd22cde1f683bfc8a05006fe72782a 683 Packages
- 1afe9c6a78cf1565a9291311feb70331f64227b34588ad6432d382af900bcee8 570 Packages.bz2
- 2129ef04881aef4694d803636dc2088a0ae34f8566adc9a0c3af0e1088bad3e7 499 Packages.gz
- 1891344661735c61421e320e085a8a7a94e759df8adc410b5f0c5d666b594832 564 Packages.xz
+ 13dca450fcdb490a13ed414814989ba1e05059cfebf0ad61aebcc917b8ea1f77 769 Packages
+ 7deadeb20621d19ea9b88ffdcfaadf6d9cd200d086cdd045a48fc8ca89310492 620 Packages.bz2
+ f395c8066f879710cfe8e224a2b10e0cd1426adf854f6a3b3df8d1e31b68ca02 556 Packages.gz
+ e27f6c9d3f767d19da8783769997601d7c8c6e57923d84e194af636fa3340217 624 Packages.xz

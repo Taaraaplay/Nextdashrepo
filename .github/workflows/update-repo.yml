@@ -1,0 +1,125 @@
+name: Update NextDash Sileo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nextdash-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Generate and verify Sileo repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v dpkg-scanpackages >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y dpkg-dev
+          fi
+          python3 - <<'PY'
+          import bz2
+          import gzip
+          import hashlib
+          import lzma
+          import re
+          import shutil
+          import subprocess
+          from email.utils import formatdate
+          from pathlib import Path
+
+          site = Path("_site")
+          site.mkdir()
+          (site / "debs").mkdir()
+          icons = sorted(Path(".").glob("CydiaIcon*.png"))
+          for icon in icons:
+              shutil.copyfile(icon, site / icon.name)
+          if icons and not (site / "CydiaIcon@3x.png").exists():
+              shutil.copyfile(icons[-1], site / "CydiaIcon@3x.png")
+
+          # Keep older releases in Git, publish the highest Debian version.
+          versions = set()
+          for package in sorted(Path("debs").glob("*.deb")):
+              if package.is_symlink() or not re.fullmatch(r"[A-Za-z0-9_.+~-]+", package.name):
+                  raise ValueError(f"Invalid file name: {package}")
+              def field(key):
+                  return subprocess.check_output(
+                      ["dpkg-deb", "-f", str(package), key], text=True
+                  ).strip()
+              if field("Package") != "com.nextdash.tweak" or field("Architecture") != "iphoneos-arm64":
+                  raise ValueError(f"Expected NextDash rootless: {package}")
+              version = field("Version")
+              if version in versions:
+                  raise ValueError(f"Duplicate version {version}. Keep one file per version.")
+              versions.add(version)
+
+          if not versions:
+              raise ValueError("Upload a NextDash .deb to debs/ first.")
+          index = subprocess.check_output(["dpkg-scanpackages", "debs"])
+          fields = dict(line.split(": ", 1) for line in index.decode().splitlines()
+                        if line and not line.startswith((" ", "\t")) and ": " in line)
+          package = Path(fields["Filename"])
+          shutil.copyfile(package, site / package)
+          data = (site / package).read_bytes()
+          if len(data) != int(fields["Size"]) or hashlib.sha256(data).hexdigest() != fields["SHA256"]:
+              raise ValueError("Package verification failed")
+          if data[:8] != b"!<arch>\n":
+              raise ValueError("Invalid .deb archive")
+          subprocess.run(["dpkg-deb", "--contents", str(package)],
+                         stdout=subprocess.DEVNULL, check=True)
+          (site / "Packages").write_bytes(index)
+          for suffix, codec in [("gz", gzip), ("bz2", bz2), ("xz", lzma)]:
+              packed = codec.compress(index)
+              if codec.decompress(packed) != index:
+                  raise ValueError(f"Compression failed: {suffix}")
+              (site / ("Packages." + suffix)).write_bytes(packed)
+
+          release = [
+              "Origin: TUAN ANH DEV", "Label: NextDash", "Suite: stable",
+              "Codename: stable", "Architectures: iphoneos-arm64", "Components: main",
+              "Description: NextDash Rootless", "Date: " + formatdate(usegmt=True)
+          ]
+          for heading, algorithm in [("MD5Sum", "md5"), ("SHA256", "sha256")]:
+              release.append(heading + ":")
+              for path in sorted(site.glob("Packages*")):
+                  blob = path.read_bytes()
+                  digest = hashlib.new(algorithm, blob).hexdigest()
+                  release.append(f" {digest} {len(blob)} {path.name}")
+          (site / "Release").write_text("\n".join(release) + "\n")
+          html = Path("index.html").read_text()
+          html = re.sub(r'(?<=<p>)[0-9][\w.+:~-]*(?=\s*·\s*Rootless)',
+                        lambda match: fields["Version"], html)
+          (site / "index.html").write_text(html)
+          print("Ready:", package, fields["Version"], fields["SHA256"])
+          PY
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4

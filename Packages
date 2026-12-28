@@ -1,19 +1,17 @@
 Package: com.nextdash.tweak
-Version: 2.7.0-2
-Architecture: iphoneos-arm64
-Maintainer: TUAN ANH DEV
-Installed-Size: 2392
-Depends: ellekit | mobilesubstrate | org.coolstar.libhooker, preferenceloader
-Conflicts: com.carair.tweak
-Replaces: com.carair.tweak
-Filename: debs/com.nextdash.tweak_2.7.0-2_iphoneos-arm64.deb
-Size: 500456
-MD5sum: 7adc465c4de5dc80f46734bf945178bc
-SHA1: fcb11ceab2b6c8424471e51f66e3040338141814
-SHA256: 66ea480a4abc1906cb35e97fd9b6016763c5ac1bf6f5daf989355dd5e1600381
-Section: Tweaks
-Description: Xin chào, mình là Tuấn Anh. thi thoảng rảnh háng mình lại đi nghịch linh tinh, em yêu khoa học một chút!!!
-Author: TUAN ANH DEV
-Icon: https://raw.githubusercontent.com/taaraaplay/nextdashrepo/main/CydiaIcon@3x.png
 Name: NextDash
-
+Version: 3.5.3-1
+Architecture: iphoneos-arm64
+Installed-Size: 2620
+Depends: ellekit | mobilesubstrate | org.coolstar.libhooker, uikittools
+Section: Tweaks
+Maintainer: TUAN ANH DEV
+Author: TUAN ANH DEV
+Description: Xin chào, mình là Tuấn Anh. thi thoảng rảnh háng mình lại đi nghịch linh tinh, em yêu khoa học một chút!!!
+Filename: debs/com.nextdash.tweak_3.5.3-1_iphoneos-arm64.deb
+Size: 579238
+MD5sum: f2374692cfd11337525a8da4b62b117f
+SHA1: ca083de5436b4443b80fe0384578d786bf5fbfe3
+SHA256: 721a9a6637fbe49d8413ae2cb723c3dcffe37a4cc158fca9bc5e7affd2cba63c
+Icon: https://raw.githubusercontent.com/taaraaplay/nextdashrepo/main/CydiaIcon@3x.png
+SileoDepiction: https://taaraaplay.github.io/Nextdashrepo/depictions/com.nextdash.tweak.json

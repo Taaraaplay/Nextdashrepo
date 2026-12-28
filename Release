@@ -1,18 +1,24 @@
-Origin: TUAN ANH DEV
+Origin: NextDash Official Repo
 Label: NextDash
 Suite: stable
-Codename: stable
-Architectures: iphoneos-arm64
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
 Components: main
-Description: NextDash Rootless
-Date: Sat, 26 Dec 2026 16:38:25 GMT
+Date: Mon, 28 Dec 2026 03:53:03 +0000
+Description: Kho cài đặt chính thức NextDash — Cầu nối ứng dụng, Chia đôi CarPlay & Bong bóng Waze Mod cho iOS 15-16 (RootHide / Rootless / Rootful)
 MD5Sum:
- 7436f3b6ebece7c7d33238d43bccb0e8 769 Packages
- b55cbc1cb46cc5c0fa27f2f0d1109dbf 620 Packages.bz2
- 0b8972ff492d64e1df5222d098b66326 556 Packages.gz
- df03706db45d20d8d2bd326c291cb8f5 624 Packages.xz
+ 9761d654acfc3df4e7b1fe390e54d487              800 Packages
+ e169d11fa1bb59f5ae886a46bf287247              559 Packages.gz
+ b1f456622e5a8b246061c79cd3157b61              621 Packages.bz2
+ d94f7c3b47287da281f5fe782897d786              624 Packages.xz
+SHA1:
+ 0110cf45a7ce491c410b3d9601456ff09976cd35              800 Packages
+ 0d200ca823dfe64c03dc380ecfcc36849824373e              559 Packages.gz
+ bb175b16fa89c50d5a269dac1e6bdb4aca0e1855              621 Packages.bz2
+ 26d4bd8befbdb14cbd57a8a14806456637ba6ada              624 Packages.xz
 SHA256:
- 13dca450fcdb490a13ed414814989ba1e05059cfebf0ad61aebcc917b8ea1f77 769 Packages
- 7deadeb20621d19ea9b88ffdcfaadf6d9cd200d086cdd045a48fc8ca89310492 620 Packages.bz2
- f395c8066f879710cfe8e224a2b10e0cd1426adf854f6a3b3df8d1e31b68ca02 556 Packages.gz
- e27f6c9d3f767d19da8783769997601d7c8c6e57923d84e194af636fa3340217 624 Packages.xz
+ ebb69c85ee0a1887100661c45e8364cb8a7e971012dcac56c0770aeb78edb812              800 Packages
+ 6a9bf4973e14c4f920343930fbf6857dc9ac1230c6f60b142898bd9c0e0cfaeb              559 Packages.gz
+ 0ef20b2e167a624111c2796706c073eeab7040656e3016a06829bc37a08175c0              621 Packages.bz2
+ b8d1d92a89cd444c1a682c10bd478b9d04e5e5a4aae47fbb352ab3c2d8d91fe9              624 Packages.xz

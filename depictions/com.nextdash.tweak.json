@@ -1,0 +1,55 @@
+{
+  "minVersion": "0.4",
+  "class": "DepictionTabView",
+  "tintColor": "#1EC988",
+  "tabs": [
+    {
+      "tabname": "Chi tiết",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "NextDash v3.5.3-1 — Cầu nối CarPlay & Bong bóng Waze Mod",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**NextDash** đưa mọi ứng dụng iOS & TrollStore (**YouTube, Waze Mod, Google Maps, Safari, Zalo, IPTV...**) lên màn hình CarPlay với giao diện cảm ứng đầy đủ, kèm tính năng **Chia đôi màn hình (Split-Screen)** và **Bong bóng nổi tốc độ & cảnh báo Waze Mod**.\n\n### Tính năng nổi bật\n- **Tương thích hoàn hảo Wired & Wireless CarPlay (AirPlay 2 / Carlinkit / Ottocast):** Chặn tự chuyển màn đen AirPlay khi xem YouTube/video, giữ ứng dụng sống khi khóa màn hình bỏ túi quần, tự khôi phục Chia đôi màn hình khi Wi-Fi rớt tạm thời.\n- **Cầu nối CarPlay toàn diện:** Mở giao diện cảm ứng đầy đủ thay vì giao diện CarPlay bị giới hạn.\n- **Chia đôi màn hình song song:** Chạy mượt **YouTube + Waze Mod** cùng lúc (`40:60`, `50:50`, `60:40`, `70:30`), đảo chiều `⇄` 1 chạm.\n- **Bong bóng nổi Waze Mod:** Hiển thị tốc độ `km/h`, biển giới hạn tốc độ đỏ `(50)/(60)`, mũi tên rẽ và cảnh báo camera nổi trên mọi màn hình (kể cả khi xem toàn màn YouTube). Chạm đúp để đổi **Ngang ↔ Dọc (trên thanh Dock)**.\n- **Trộn âm thanh & Giữ chạy ngầm:** Tự động hạ nhỏ nhạc YouTube khi Waze Mod đọc giọng cảnh báo tiếng Việt, giữ sáng/chạy khi khoá màn iPhone.\n- **Giả lập CarPlay 16:9 ngay trên iPhone:** Test đầy đủ trước khi ra xe.\n- **Hỗ trợ tự động 3 chuẩn Jailbreak:** Dopamine-RootHide (`arm64e`), Dopamine 2 / palera1n Rootless (`arm64`) và Rootful (`arm`)."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Phiên bản",
+          "text": "3.5.3-1"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Hỗ trợ iOS",
+          "text": "iOS 15.0 – 16.7.x"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Chuẩn Jailbreak",
+          "text": "RootHide • Rootless • Rootful"
+        }
+      ]
+    },
+    {
+      "tabname": "Nhật ký bản mới",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Phiên bản 3.5.3-1",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Hỗ trợ trọn vẹn iOS 15 & Dopamine 2 Rootless (`v2.4.6`):** Sửa phụ thuộc `ellekit | mobilesubstrate` để Sileo trên Dopamine 2 Rootless cài trực tiếp 1 chạm, sửa lỗi đường dẫn đôi `/var/jb/var/jb/` của `NextDashPrefs.plist` để hiện đầy đủ mục Cài đặt trên Rootless, và bổ sung ánh xạ động toàn bộ bộ class CarPlay iOS 15 (`CARDashboard`, `_CARDashboardRootViewController`, `CARRootStatusBarViewController`, `CARAppDockViewController`...) song song với iOS 16 (`DB*`).\n- **Tiết kiệm pin tối đa & Mặc định tắt Bong bóng (`v2.4.5`):** Mặc định tắt hẳn Bong bóng ở cả 1 màn lẫn 2 màn hình để không tự chạy ngầm Waze gây hao pin khi ngồi trên xe; tắt sạch Waze ngay khi chuyển về 1 màn, thoát về Home CarPlay hoặc đỗ xe đứng yên 0 km/h; chặn triệt để lỗi tự nối lại sau 20 ms khi màn hình CarPlay đang ẩn.\n- **Tự động phát lại YouTube sau Camera 360° xe VinFast VF8 (`v2.4.4`):** Khôi phục phát lại YouTube chuẩn xác bằng `MEDIA_CAR_RETURN|FORCE` và `MRMediaRemoteSendCommand(kMRPlay)` có xác thực đúng PID (tuyệt đối không đánh thức Apple Music)."
+        }
+      ]
+    }
+  ]
+}

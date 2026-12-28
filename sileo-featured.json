@@ -1,0 +1,13 @@
+{
+  "class": "FeaturedBannersView",
+  "itemSize": "{296, 148}",
+  "itemCornerRadius": 14,
+  "banners": [
+    {
+      "url": "https://taaraaplay.github.io/Nextdashrepo/assets/icon.png",
+      "title": "NextDash v3.5.3-1 — Split CarPlay & Waze Bubble",
+      "package": "com.nextdash.tweak",
+      "hideShadow": false
+    }
+  ]
+}
